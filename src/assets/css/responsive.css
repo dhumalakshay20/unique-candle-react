@@ -1,0 +1,300 @@
+/* about: keep the text clear of the backdrop art (crystal, vanilla) — the container steps down faster than the type */
+@media screen and (min-width: 1400px) and (max-width: 1799.98px) {
+.about--brand .content--box { padding-right: 2.5rem; }
+}
+
+/* mega menu on laptop widths: tighter gaps + one step smaller link text, so the link columns fit without touching and the 3 promo cards keep readable widths */
+@media screen and (min-width: 1024px) and (max-width: 1799.98px) {
+.mega--panel { gap: var(--space-xxl); }
+.mega--links:not(.grouped) { gap: var(--space-xxl); }
+.mega--list.list .mega--link, .mega--list.grid .mega--link { font-size: var(--fs-lg); }
+}
+
+@media screen and (max-width: 1399.98px) {
+.nav--list { gap: var(--space-lg); }
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1399.98px) {
+.about--brand .content--box { padding-right: 4.5rem; }
+/* 2 promo cards like 1024–1199: 3 got too narrow once the link columns took the room they need */
+.mega--promos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mega--promos > li:nth-child(3) { display: none; }
+}
+
+@media screen and (max-width: 1199.98px) {
+.occasion--carousel { --spv: 1.5; } /* matches the Swiper slidesPerView below 1200px */
+.footer--row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1199.98px) {
+.nav--list { gap: var(--space-md); }
+.nav--link { font-size: var(--fs-sm); }
+.brand--logo { --logo-size: calc(var(--logo-width) * 0.85); }
+.mega--promos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mega--promos > li:nth-child(3) { display: none; }
+/* shop panel: tighter gaps so both link columns + 2 promo cards fit */
+.mega--panel { gap: var(--space-xl); padding-inline: var(--space-xl); }
+.mega--links:not(.grouped) { gap: var(--space-xl); }
+.mega--list.list .mega--link, .mega--list.grid .mega--link, .mega--item-title { font-size: var(--fs-lg); }
+.has--mega { padding-inline: var(--space-md); margin-inline: 0; } /* tighter nav gap here: keep the open underline clear of the next link */
+}
+
+@media screen and (min-width: 992px) and (max-width: 1199.98px) {
+.about--brand .content--box { padding-right: 5rem; }
+/* 4 narrow category cards: every title on 2 lines, so all the glass boxes keep the same height */
+.category--card .card--title { width: min-content; }
+}
+
+@media screen and (max-width: 1023.98px) {
+/* MOBILE NAVIGATION */
+.toggle--item { display: block; }
+.header--actions { position: relative; z-index: 2; }
+.secondary--nav { display: none; }
+.nav--list > .nav--secondary { display: block; }
+.primary--nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1; width: min(22rem, 85vw); padding: calc(var(--header-height) + var(--space-xl)) var(--space-xxl) var(--space-xxl); background: rgb(var(--heading-color) / 1); overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: transform 0.6s var(--ease), visibility 0s linear 0.6s; }
+.nav-open .primary--nav { transform: none; visibility: visible; transition: transform 0.6s var(--ease); }
+.site--header::before { content: ""; position: fixed; inset: 0; z-index: 0; background: rgb(var(--black) / 0.5); opacity: 0; pointer-events: none; transition: opacity 0.6s var(--ease); }
+.nav-open .site--header::before { opacity: 1; pointer-events: auto; }
+.nav--list { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
+.nav--link { font-family: var(--primary-font); font-size: var(--fs-h5); }
+.nav-open .site--header { background: rgb(var(--heading-color) / 1); }
+
+/* MEGA MENU → ACCORDION inside the mobile menu */
+.primary--nav { width: min(26rem, 90vw); }
+.nav--list > li { width: 100%; }
+.has--mega { flex-wrap: wrap; justify-content: space-between; }
+.mega--toggle { width: 2.25rem; height: 2.25rem; border: 1px solid rgb(var(--white) / 0.2); border-radius: 50%; }
+.mega--menu, .has--mega.open .mega--menu { position: static; display: grid; grid-template-rows: 0fr; width: 100%; pointer-events: auto; opacity: 1; visibility: visible; translate: none; transition: grid-template-rows 0.45s var(--ease); }
+.has--mega.open .mega--menu { grid-template-rows: 1fr; }
+.mega--menu > .container { min-height: 0; max-width: none; padding: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear 0.45s; }
+.has--mega.open .mega--menu > .container { padding-top: var(--space-md); visibility: visible; transition: none; }
+.mega--panel { flex-direction: column; gap: var(--space-lg); padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.mega--links { display: flex; flex-direction: column; gap: var(--space-sm); }
+/* columns + groups flatten into one list so the bold extra links (e.g. Shop All Candles) drop to the end */
+.mega--col, .mega--group { display: contents; }
+.mega--col + .mega--col .mega--heading, .mega--group + .mega--group .mega--heading { margin-top: var(--space-md); }
+/* shop lists: plain links on the dark menu (no hairlines, no 2-column grid) */
+.mega--list.list, .mega--list.grid, .mega--list.features { display: flex; flex-direction: column; gap: var(--space-sm); }
+.mega--list.list, .mega--list.grid { gap: 0; } /* the link padding gives the rhythm: ~40px rows are easy to tap */
+.mega--list.list > li, .mega--list.grid > li { border: 0; }
+.mega--list.list .mega--link, .mega--list.grid .mega--link { display: block; padding: 0.5rem 0; font-size: var(--fs-md); color: rgb(var(--white) / 0.85); }
+.mega--item { gap: var(--space-sm); }
+.mega--item-icon { width: var(--size-38); background: rgb(var(--white) / 0.08); color: rgb(var(--gold) / 1); }
+.mega--item-title { font-size: var(--fs-md); color: rgb(var(--white) / 0.85); }
+.mega--item-text { font-size: var(--fs-sm); color: rgb(var(--white) / 0.55); }
+.mega--list.extras { order: 1; margin-top: var(--space-md); }
+.mega--links.grouped > .extras { align-self: flex-start; } /* desktop bottom-aligns it; here it stays left like Shop All Candles */
+.mega--heading { color: rgb(var(--gold) / 1); }
+.mega--link { white-space: normal; font-size: var(--fs-md); color: rgb(var(--white) / 0.85); }
+.mega--link.strong { color: rgb(var(--white) / 1); }
+.mega--promos, .mega--feature { display: none; }
+}
+
+@media screen and (max-width: 991.98px) {
+.container { max-width: calc(100% - var(--space-xxl)); }
+
+.about--collage { width: 100%; max-width: 40rem; margin: var(--space-80) auto 0; }
+.about--backdrop { top: -3.79%; }
+
+/* image = 56% of the card width, same share as desktop; 40% of its height sits in the glass box (as on desktop),
+   the rest pops out above. Row gap = row-gap + that part above the box, so row-gap stays small */
+.shop--category .container { --cat-cols: 2; --cat-img: 0.56; }
+.category--grid { --cat-overlap: calc(var(--cat-card) * var(--cat-img) * 285 / 210 * 0.4); margin-top: 0; row-gap: var(--space-sm); }
+.shop--category .title--wrapper { margin-bottom: var(--space-80); } /* clear space between the text and the image tops (desktop formula left ~9px here) */
+
+.corporate--gifting .img--box { width: 100%; margin: var(--space-xxl) 0 0; }
+
+.faq--grid { grid-template-columns: 1fr; }
+
+.split--panels { grid-template-columns: 1fr; gap: var(--space-lg); }
+.panel--card.personalize { margin: 0 var(--space-lg) 0 0; }
+.panel--card.scent { margin-left: var(--space-lg); }
+
+.occasion--carousel { width: 100%; }
+
+.footer--bar { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.footer--legal, .payment--list { justify-content: center; }
+
+.newsletter--card { flex-direction: column; text-align: center; }
+body .newsletter--content > p { margin-inline: auto; }
+.newsletter--action { flex: none; width: min(100%, 30rem); }
+}
+
+@media screen and (max-width: 767.98px) {
+.hero--bg { width: 150%; margin: -33.4896% 0 4.6354% -25%; }
+
+.slider--arrow { display: none; } /* phones: sliders are swiped, the arrows only covered the cards */
+.occasion--card .card--title { max-width: 88%; font-size: var(--fs-h4); line-height: 1.05; white-space: normal; text-align: center; text-wrap: balance; } /* long names ("Condolence & Sympathy") wrap inside the card */
+
+.panel--card { aspect-ratio: 5 / 3; padding: var(--space-xxl) var(--space-xl); } /* a little shorter than square */
+.panel--patch { left: 15.89%; width: 23.5%; } /* square card = stronger side crop of the image */
+
+.newsletter--card { padding: var(--space-xxl) var(--space-xl); }
+.newsletter--form { padding-left: var(--space-md); }
+
+.footer--links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 575.98px) {
+.header--actions { gap: var(--space-sm); }
+.toggle--item { margin-left: var(--space-xxs); } /* room for the cart count badge */
+.category--card .card--body { padding-inline: var(--space-sm); }
+.card--row { flex-direction: column; align-items: flex-start; }
+.price--row { flex-direction: row; flex-wrap: wrap; align-items: center; row-gap: var(--space-xs); }
+/* product card: one layout for every card (it used to depend on the tagline length): title, tagline, then price + old price + saving on one left-aligned line */
+.card--heading { flex-basis: 100%; }
+.card--pricing { grid-template-columns: repeat(3, auto); justify-content: start; justify-items: start; column-gap: var(--space-sm); text-align: left; }
+.card--price > span, .card--price del, .card--save { grid-column: auto; }
+}
+
+
+/* ========================== INNER PAGES ========================== */
+@media screen and (max-width: 1599.98px) {
+/* the steps wrap taller than the dark band of the photo here: more room + a higher shade */
+.our--craft { min-height: 64vw; }
+.values--flower.left { width: 15.5vw; }
+.values--flower.right { top: -7vw; width: 8.5vw; }
+.craft--bg::after { height: 54%; }
+.craft--bg img { height: 92%; object-position: 50% 60%; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+}
+
+@media screen and (max-width: 1399.98px) {
+.collections--decor.left { bottom: 0; width: 19%; }
+.collections--decor.right { top: 3vw; width: 21%; }
+.product--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.collection--list { width: 100%; }
+}
+
+@media screen and (max-width: 1199.98px) {
+.why--content { width: 48%; }
+.steps--list { padding-inline: 0; gap: var(--space-xl); }
+.value--media { aspect-ratio: 1; align-items: flex-start; }
+.value--media img { top: auto; bottom: 0; height: 78%; }
+}
+
+@media screen and (max-width: 991.98px) {
+.our--story { padding-top: calc(var(--section--space) + 6vw); }
+.story--candles.left { width: 15%; }
+.story--candles.right { width: 16%; }
+
+/* hero: text on top, photo anchored to the bottom right below it */
+.inner--hero { padding-bottom: 34vw; }
+.inner--bg img { position: absolute; right: 0; bottom: 0; width: 125%; max-width: none; height: auto; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%); mask-image: linear-gradient(to bottom, transparent, #000 35%); }
+
+.our--craft { min-height: 0; }
+.our--craft .container { gap: clamp(18rem, 52vw, 28rem); }
+
+.values--list { grid-template-columns: repeat(2, 1fr); row-gap: var(--space-xxl); }
+.value--media { aspect-ratio: 376 / 251; align-items: center; }
+.value--media img { top: 0; height: 100%; }
+.values--flower.left { width: 26vw; }
+.values--flower.right { width: 11vw; }
+
+.why--us { align-items: flex-start; padding-bottom: 58vw; background: rgb(var(--why-shade) / 1); }
+.why--bg { top: auto; height: 78vw; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%); mask-image: linear-gradient(to bottom, transparent, #000 40%); }
+.why--bg img { object-position: 88% 100%; }
+.why--content { width: 100%; }
+
+/* "Filter by" and "Sort by" on one line: the sidebar, products and toolbar wrappers step aside (display: contents) so their
+   parts sit in one grid — count / filter + sort / active chips / products (shop.js still swaps the products by DOM) */
+.catalog--form { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-md); }
+.shop--filters, .shop--products, .shop--toolbar { display: contents; }
+.result--count { grid-column: 1 / -1; grid-row: 1; }
+.filters--head { position: relative; grid-column: 1; grid-row: 2; justify-content: flex-start; gap: var(--space-xs); margin-bottom: 0; }
+.filters--toggle { display: grid; place-items: center; width: 1.5rem; }
+.filters--toggle::after { content: ""; position: absolute; inset: 0; } /* the whole "Filter by" line opens the popup */
+.filters--toggle img { width: 1rem; height: 1rem; transform: rotate(90deg); } /* 16px chevron pointing down */
+.sort--select { grid-column: 2; grid-row: 2; justify-self: end; margin-left: 0; }
+.active--filters { grid-column: 1 / -1; grid-row: 3; margin-top: var(--space-md); }
+.active--filters:not(:has(li)) { display: none; }
+.shop--toolbar ~ * { grid-column: 1 / -1; }
+.product--grid, .shop--empty { margin-top: var(--space-xl); }
+
+/* FILTERS POPUP: native popover in the top layer (clear of ScrollSmoother's transform), the card scrolls when it is taller
+   than the screen; head and button stay pinned */
+.filters--panel { --pad: var(--space-lg); position: fixed; inset: 0; display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: var(--space-lg); width: min(100% - 2rem, 40rem); height: fit-content; max-height: calc(100dvh - 2rem); margin: auto; padding: 0 var(--pad); border-radius: var(--radius-xl); background: rgb(var(--white) / 1); box-shadow: 0 24px 60px rgb(var(--black) / 0.2); overflow: hidden auto; overscroll-behavior: contain; opacity: 0; scale: 0.96; transition: opacity 0.3s var(--ease), scale 0.3s var(--ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete; }
+.filters--panel:popover-open { display: grid; opacity: 1; scale: 1; }
+@starting-style { .filters--panel:popover-open { opacity: 0; scale: 0.96; } }
+.filters--panel::backdrop { background: rgb(var(--black) / 0); transition: background 0.3s var(--ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete; }
+.filters--panel:popover-open::backdrop { background: rgb(var(--black) / 0.45); }
+@starting-style { .filters--panel:popover-open::backdrop { background: rgb(var(--black) / 0); } }
+html:has(.filters--panel:popover-open) { overflow: hidden; } /* page behind stays still */
+.panel--head, .panel--foot { position: sticky; z-index: 1; grid-column: 1 / -1; display: flex; align-items: center; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); background: rgb(var(--white) / 1); }
+.panel--head { top: 0; justify-content: space-between; padding-block: var(--pad) var(--space-sm); border-bottom: 1px solid rgb(var(--border-color) / 1); }
+.panel--title { margin: 0; font-family: var(--secondary-font); font-size: var(--fs-xl); line-height: 1.3; text-transform: uppercase; color: rgb(var(--body-color) / 1); }
+.panel--close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: calc(var(--space-sm) * -1); }
+.panel--close img { width: 0.875rem; height: 0.875rem; transition: transform 0.4s var(--ease); }
+.panel--close:hover img { transform: rotate(90deg); }
+.panel--foot { bottom: 0; justify-content: center; padding-block: var(--space-md) var(--pad); border-top: 1px solid rgb(var(--border-color) / 1); }
+.panel--foot .btn--solid { width: 100%; }
+.shop--widgets { grid-column: 1 / -1; }
+/* only the popup scrolls: no second scroll inside each group */
+.filter--options { --opt-gap: 0.4em; } /* a little room between the options in the popup */
+.filter--options > ul, .filter--group.no--title .filter--options > ul { max-height: none; overflow: visible; }
+
+.product--row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xxl); }
+
+/* arrows pushed out into the side space (container margin + gutter), 6px clear of the screen edge, off the card text */
+.product--carousel .slider--arrow.prev, .related--carousel .slider--arrow.prev { left: calc((var(--space-xxl) / 2 + 0.375rem) * -1); }
+.product--carousel .slider--arrow.next, .related--carousel .slider--arrow.next { right: calc((var(--space-xxl) / 2 + 0.375rem) * -1); }
+.usp--list { grid-template-columns: repeat(2, 1fr); row-gap: var(--space-xl); }
+}
+
+/* iPad portrait: shorter value cards (sketch scales with the card height) */
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+.value--media { aspect-ratio: 376 / 175; }
+}
+
+@media screen and (max-width: 767.98px) {
+.inner--hero { --wave: 1.7; padding-bottom: 62vw; }
+.inner--bg img { width: 190%; }
+.shop--hero .inner--bg img { right: -22%; }
+.about--hero .inner--bg img { right: -18%; }
+
+/* smaller candles that end above the subtitle, so they never sit on the heading / text */
+.our--story { padding-top: calc(52vw + var(--space-lg)); } /* room for the candles (left ends ~51vw down) */
+.values--flower.right { width: 14vw; }
+.story--candles.left { top: 4vw; width: 24.5%; }
+.story--candles.right { top: 2vw; width: 25.5%; }
+
+.steps--list { grid-template-columns: minmax(0, 1fr); }
+.step--card { gap: var(--space-sm); }
+.craft--bg::after { height: 60%; }
+.our--craft .container { gap: 48vw; } /* steps start just under the artwork */
+/* illustration band stays readable: image sized by the screen width (not the section height, so the gap above can change
+   without moving the artwork), the orange wash fills the rest */
+.craft--bg img { top: 0; height: 105vw; object-position: 46% 50%; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+
+.collection--list { flex-wrap: wrap; justify-content: center; gap: var(--space-xl) 9%; }
+.collection--list li { width: 26%; }
+.collections--decor.left { bottom: 2%; width: 24%; }
+.collections--decor.right { top: 2%; width: 28%; }
+
+.review--row { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.review--aside { justify-content: flex-start; padding-right: 0; border-right: none; }
+.review--row.summary { gap: var(--space-xl); }
+.review--row.summary .review--aside { justify-content: center; }
+.review--main { padding-left: 0; }
+.review--row:not(.summary) .review--main { padding-block: 0; }
+/* each review a card on phones */
+.review--row:not(.summary) { gap: var(--space-md); margin-top: var(--space-md); padding: var(--space-lg); border: 1px solid rgb(var(--border-color) / 1); border-radius: var(--radius-xl); background: rgb(var(--white) / 0.7); }
+.review--row:not(.summary) .review--main { gap: var(--space-sm); }
+.review--input { width: 100%; }
+}
+
+@media screen and (max-width: 575.98px) {
+.product--grid { grid-template-columns: minmax(0, 1fr); }
+.active--filters, .chip--list { column-gap: var(--space-lg); }
+.sort--select > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* "Sort By:" kept for screen readers only, so filter + sort fit one line */
+.filters--panel { grid-template-columns: minmax(0, 1fr); }
+/* values on phones: one compact card each — the sketch fills the left side, title + text sit together on the right
+   (.value--media becomes the card's background layer; the text block leaves room for the title above it) */
+.values--list { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } /* room for the cards drifting at two speeds (about.js) */
+.value--card { --value-split: 34%; position: relative; display: block; min-height: 11rem; padding: calc(var(--space-xl) + var(--fs-h5) * 1.2 + var(--space-xs)) var(--space-lg) var(--space-xl) calc(var(--value-split) + var(--space-sm)); border: 1px solid rgb(var(--primary-color) / 0.4); border-radius: var(--radius-xl); background: linear-gradient(120deg, rgb(var(--primary-color) / 0.05), rgb(var(--white) / 0.6) 55%); text-align: left; overflow: hidden; }
+.value--media { position: absolute; inset: 0; display: block; aspect-ratio: auto; padding: var(--space-xl) var(--space-lg) 0 calc(var(--value-split) + var(--space-sm)); border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.value--media img { top: auto; bottom: 0; height: 90%; max-width: var(--value-split); object-fit: contain; object-position: left bottom; }
+.value--media .card--title { font-size: var(--fs-h5); line-height: 1.2; color: rgb(var(--primary-color) / 1); }
+body .value--card p { max-width: none; margin: 0; font-size: var(--fs-md); line-height: 1.5; }
+.tab--list { column-gap: var(--space-lg); }
+.btn--product.gift { gap: var(--space-sm); }
+}

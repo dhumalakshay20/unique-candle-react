@@ -1,0 +1,36 @@
+@charset "utf-8";
+/* STATIC BUILD ONLY: small fixes over WooCommerce 11.4.1's base CSS in vendors/woocommerce/.
+   Kept apart so style / responsive / theme / woocommerce.css stay identical to the WP theme's files */
+
+/* CART */
+body .wp-block-woocommerce-cart .wc-block-cart table.wc-block-cart-items .wc-block-cart-item__remove-link :is(svg, path) { fill: none; }
+.wc-block-components-sale-badge { white-space: nowrap; }
+.wc-block-cart .wc-block-cart__submit-button { justify-content: center; text-align: center; }
+
+/* CHECKOUT */
+body .wc-block-checkout .wc-block-components-checkout-step__heading { margin-bottom: var(--space-sm); }
+body .wc-block-checkout .wc-block-components-checkout-step__description { margin-bottom: var(--space-md); }
+body .wc-block-checkout .wc-block-components-checkout-step__heading-content a { font-weight: 500; }
+body .wc-block-components-order-summary .wc-block-components-order-summary-item__image { grid-template-rows: minmax(0, 1fr); }
+body .wc-block-components-order-summary .wc-block-components-order-summary-item__image > img { height: 100%; min-height: 0; object-fit: contain; }
+body .wc-block-checkout .wc-block-components-checkout-return-to-cart-button { position: static; align-items: center; gap: 0.25rem; padding-left: 0; }
+body .wc-block-checkout .wc-block-components-checkout-return-to-cart-button svg { position: static; width: 1.5rem; height: 1.5rem; transform: none; fill: none; }
+
+/* MY ACCOUNT */
+.woocommerce-EditAccountForm fieldset { margin: var(--space-lg) 0; padding: var(--space-lg); border: 1px solid rgb(var(--border-color) / 1); border-radius: var(--radius-lg); }
+.woocommerce-EditAccountForm legend { padding: 0 var(--space-sm); font-family: var(--primary-font); font-size: var(--fs-h6); color: rgb(var(--heading-color) / 1); }
+@media screen and (max-width: 767.98px) {
+  .woocommerce table.account-orders-table thead { display: none; }
+  .woocommerce table.account-orders-table tr { display: block; padding: var(--space-sm) 0; }
+  .woocommerce table.account-orders-table tr + tr { border-top: 1px solid rgb(var(--border-color) / 1); }
+  .woocommerce table.account-orders-table tbody :is(th, td) { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-lg); border: 0; text-align: right; }
+  .woocommerce table.account-orders-table tbody :is(th, td)::before { content: attr(data-title); font-weight: 500; }
+}
+
+/* BLOG POST: label above the title (the global a { display: inline-flex } put them on one line) */
+.post-navigation .nav-links a { flex-direction: column; }
+.post-navigation .nav-next a { align-items: flex-end; text-align: right; }
+
+/* PRODUCT PHOTOS: cards crop cut-outs from the bottom, full photos stay centred; cut-outs show whole in the product gallery */
+.card--media .img--box img.is-photo { object-position: center; }
+.gallery--main .swiper-slide img.is-cutout { padding: var(--space-md); object-fit: contain; }
